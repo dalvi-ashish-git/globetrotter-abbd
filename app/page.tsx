@@ -15,10 +15,10 @@ export default function HomePage() {
           <div className="text-2xl font-bold tracking-tight text-slate-900">GlobeTrotter</div>
           <div className="flex items-center gap-3">
             <Link href="/login" className="btn-secondary">
-              Log in
+              Login
             </Link>
             <Link href="/register" className="btn-primary">
-              Sign up
+              Register
             </Link>
           </div>
         </nav>
@@ -37,10 +37,10 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/register" className="btn-primary">
-                Start planning
+                Register
               </Link>
               <Link href="/dashboard" className="btn-secondary">
-                View dashboard
+                Login
               </Link>
             </div>
 
