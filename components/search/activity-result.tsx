@@ -1,6 +1,7 @@
 export interface ActivityItem {
   id: string;
-  title: string;
+  type: 'activity';
+  name: string;
   category: string;
   city: string;
   country: string;
@@ -24,7 +25,7 @@ export function ActivityResultCard({ item }: { item: ActivityItem }) {
           </span>
         </div>
 
-        <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+        <h3 className="text-base font-bold text-slate-900">{item.name}</h3>
         <p className="max-w-2xl text-xs text-slate-500 line-clamp-2">{item.description}</p>
 
         <div className="flex items-center gap-4 pt-1 text-xs text-slate-600">

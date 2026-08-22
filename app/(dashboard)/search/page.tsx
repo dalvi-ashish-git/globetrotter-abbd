@@ -4,11 +4,13 @@ import { useState, useMemo } from 'react';
 import { SearchBar } from '@/components/search/search-bar';
 import { SearchResults } from '@/components/search/search-results';
 import { ActivityItem } from '@/components/search/activity-result';
+import { DestinationItem } from '@/components/search/destination-result';
 
-const mockActivities: ActivityItem[] = [
+const mockData: (ActivityItem | DestinationItem)[] = [
   {
-    id: '1',
-    title: 'Tandem Paragliding Flight over Swiss Alps',
+    id: 'act-1',
+    type: 'activity',
+    name: 'Tandem Paragliding Flight over Swiss Alps',
     category: 'Paragliding',
     city: 'Interlaken',
     country: 'Switzerland',
@@ -18,8 +20,9 @@ const mockActivities: ActivityItem[] = [
     rating: 4.9,
   },
   {
-    id: '2',
-    title: 'Coastal Cliff Paragliding & HD Footage',
+    id: 'act-2',
+    type: 'activity',
+    name: 'Coastal Cliff Paragliding & HD Footage',
     category: 'Paragliding',
     city: 'Lima',
     country: 'Peru',
@@ -29,30 +32,9 @@ const mockActivities: ActivityItem[] = [
     rating: 4.7,
   },
   {
-    id: '3',
-    title: 'Arashiyama Bamboo Grove & Tenryu-ji Tour',
-    category: 'Sightseeing',
-    city: 'Kyoto',
-    country: 'Japan',
-    cost: '$45',
-    duration: '3 hours',
-    description: 'Guided morning walk through iconic bamboo paths and historic Zen UNESCO temples.',
-    rating: 4.8,
-  },
-  {
-    id: '4',
-    title: 'Blue Lagoon Geothermal Spa & Retreat',
-    category: 'Wellness',
-    city: 'Reykjavík',
-    country: 'Iceland',
-    cost: '$110',
-    duration: '4 hours',
-    description: 'Relax in mineral-rich volcanic warm waters with silica mud mask and steam room access included.',
-    rating: 4.6,
-  },
-  {
-    id: '5',
-    title: 'Sunset Paragliding Adventure over Oludeniz Lagoon',
+    id: 'act-3',
+    type: 'activity',
+    name: 'Sunset Paragliding Adventure over Oludeniz Lagoon',
     category: 'Paragliding',
     city: 'Fethiye',
     country: 'Turkey',
@@ -61,6 +43,28 @@ const mockActivities: ActivityItem[] = [
     description: 'Launch from Babadag Mountain at 6,000 ft and touch down softly on the white sands of the Blue Lagoon.',
     rating: 4.9,
   },
+  {
+    id: 'dest-1',
+    type: 'destination',
+    name: 'Interlaken',
+    country: 'Switzerland',
+    region: 'Bernese Oberland',
+    image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=400&auto=format&fit=crop',
+    description: 'Renowned adventure sports hub situated between Lake Thun and Lake Brienz.',
+    popularActivitiesCount: 18,
+  },
+  {
+    id: 'act-4',
+    type: 'activity',
+    name: 'Arashiyama Bamboo Grove & Tenryu-ji Tour',
+    category: 'Sightseeing',
+    city: 'Kyoto',
+    country: 'Japan',
+    cost: '$45',
+    duration: '3 hours',
+    description: 'Guided morning walk through iconic bamboo paths and historic Zen UNESCO temples.',
+    rating: 4.8,
+  },
 ];
 
 export default function SearchPage() {
@@ -68,12 +72,13 @@ export default function SearchPage() {
   const [selectedGroup, setSelectedGroup] = useState('all');
 
   const filteredResults = useMemo(() => {
-    return mockActivities.filter((item) => {
-      const matchesText =
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase()) ||
-        item.city.toLowerCase().includes(query.toLowerCase());
-      return matchesText;
+    return mockData.filter((item) => {
+      const targetText =
+        item.type === 'activity'
+          ? `${item.name} ${item.category} ${item.city} ${item.country}`
+          : `${item.name} ${item.country} ${item.region}`;
+
+      return targetText.toLowerCase().includes(query.toLowerCase());
     });
   }, [query]);
 
