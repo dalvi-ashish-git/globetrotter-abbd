@@ -1,275 +1,187 @@
-# GlobeTrotter
+<div align="center">
+
+# 🌍 GlobeTrotter
 
 **Empowering Personalized Travel Planning**
 
-GlobeTrotter is a personalized, intelligent, and collaborative platform for planning multi-city travel. It lets users design itineraries, manage stops and activities, estimate budgets, visualize timelines, and share trip plans with a community.
+Plan multi-city adventures, discover cities & activities, track budgets,
+and share your itineraries with the world.
+
+`Next.js 15` · `TypeScript` · `Prisma` · `PostgreSQL (Neon)` · `Tailwind CSS` · `Auth.js`
+
+</div>
 
 ---
 
-## Table of Contents
+## 📖 About
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Folder Structure](#folder-structure)
-- [Route Structure](#route-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Implementation Roadmap](#implementation-roadmap)
+GlobeTrotter is a full-stack travel planning platform built around one idea:
+**a trip should be as easy to design as it is to take.** Users can register,
+build multi-city itineraries stop by stop, attach activities and expenses,
+visualize their journey on a calendar, and publish trips to a community —
+all backed by a fully relational PostgreSQL data model.
 
----
+## ✨ Feature Matrix
 
-## Overview
+| # | Screen | Route | Status |
+|---|--------|-------|:------:|
+| 1 | Login | `/login` | ✅ |
+| 2 | Register | `/register` | ✅ |
+| 3 | Dashboard | `/dashboard` | 🚧 UI ready |
+| 4 | Create Trip | `/trips/new` | 🚧 UI ready |
+| 5 | My Trips | `/trips` | 🚧 UI ready |
+| 6 | Itinerary Builder | `/trips/[tripId]/builder` | 🚧 UI ready |
+| 7 | Itinerary + Budget | `/trips/[tripId]/itinerary` | 🚧 UI ready |
+| 8 | Search | `/search` | 🚧 UI ready |
+| 9 | Community | `/community` | 🚧 UI ready |
+| 10 | Calendar | `/calendar` | 🚧 UI ready |
+| 11 | Profile | `/profile` | 🚧 UI ready |
+| 12 | Shared Trip | `/shared/[shareId]` | 🚧 UI ready |
+| 13 | Admin Analytics | `/admin` | 🔒 ADMIN only |
 
-GlobeTrotter aims to simplify the complexity of planning multi-city travel by providing:
+> ✅ **Fully wired** — end-to-end auth (register → login → session → logout),
+> route protection via middleware, role-based admin access, live database.
+> 🚧 **UI ready** — screens render with placeholder data; business logic lands next phase.
 
-- Multi-city itinerary creation with dates, activities, and budgets
-- City and activity discovery through search
-- Automatic cost breakdowns and visual budget summaries
-- Calendar/timeline visualization of trips
-- Public/shareable trip itineraries
-- A relational data model for users, trips, stops, activities, and expenses
-
-## Features
-
-| # | Screen | Purpose |
-|---|--------|---------|
-| 1 | Login / Signup | Authenticate users to manage personal travel plans |
-| 2 | Dashboard / Home | Central hub for recent trips, recommendations, and quick actions |
-| 3 | Create Trip | Start a new trip with name, dates, description, cover photo |
-| 4 | My Trips | List and manage existing trips |
-| 5 | Itinerary Builder | Add cities, dates, and activities to construct a day-wise plan |
-| 6 | Itinerary View | Review the full trip plan (timeline or grouped by city) |
-| 7 | City Search | Discover and add cities to a trip |
-| 8 | Activity Search | Discover and add activities, filterable by type/cost/duration |
-| 9 | Budget & Cost Breakdown | View estimated total cost and category breakdowns |
-| 10 | Calendar / Timeline | Calendar-based visualization with drag-to-reorder |
-| 11 | Shared/Public Itinerary | Public, read-only, shareable version of a trip |
-| 12 | Profile / Settings | Manage account info, preferences, saved destinations |
-| 13 | Admin / Analytics (optional) | Track platform usage, popular cities/activities, user trends |
-
-## Tech Stack
-
-**Frontend**
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- React Hook Form + Zod
-- TanStack Query
-- dnd-kit (drag-and-drop reordering)
-
-**Backend**
-- Next.js API Routes / Server Actions
-- Prisma ORM
-- PostgreSQL
-
-**Authentication**
-- Auth.js (NextAuth)
-- bcrypt
-
-**Travel & Maps**
-- Google Maps Platform
-- Google Places API
-- Geocoding API
-
-**File & Image Storage**
-- Cloudinary
-
-**Charts & Visualization**
-- Recharts
-- FullCalendar
-
-**Deployment & Infrastructure**
-- Vercel
-- Neon / Supabase PostgreSQL
-- Cloudinary
-
-**Development & Code Quality**
-- Git + GitHub
-- ESLint
-- Prettier
-- Postman / Bruno
-
-> **Note:** This is a lean, hackathon/MVP-friendly stack. No separate Express backend, Redux, MongoDB, or microservices — Next.js handles the full application and backend layer, with PostgreSQL + Prisma as the relational data layer.
-
-## Architecture
+## 🏗️ Architecture
 
 ```
-Next.js App Router
- │
- ├── Server Components
- ├── Client Components
- ├── Server Actions
- └── Route Handlers
- │
- ↓
- Prisma
- │
- ↓
- PostgreSQL
+┌─────────────────────────────────────────────────┐
+│                  Next.js App Router             │
+│   Server Components · Client Components         │
+│   Server Actions     · Route Handlers           │
+├─────────────────────────────────────────────────┤
+│        Auth.js (JWT sessions) · Zod             │
+├─────────────────────────────────────────────────┤
+│                    Prisma ORM                   │
+├─────────────────────────────────────────────────┤
+│          PostgreSQL (Neon, pooled)              │
+└─────────────────────────────────────────────────┘
 ```
 
-The application has three major route areas: **Authentication**, **User Application**, and **Admin**.
-
-## Folder Structure
+**Access model**
 
 ```
-globetrotter/
-│
-├── app/
-│   ├── (auth)/
-│   │   ├── login/
-│   │   └── register/
-│   │
-│   ├── (dashboard)/
-│   │   ├── layout.tsx
-│   │   ├── dashboard/
-│   │   ├── trips/
-│   │   │   ├── page.tsx
-│   │   │   ├── new/
-│   │   │   └── [tripId]/
-│   │   │       ├── page.tsx
-│   │   │       ├── builder/
-│   │   │       ├── itinerary/
-│   │   │       └── calendar/
-│   │   ├── search/
-│   │   ├── profile/
-│   │   └── community/
-│   │
-│   ├── shared/
-│   │   └── [shareId]/
-│   │
-│   ├── admin/
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   │
-│   ├── api/
-│   │   ├── auth/
-│   │   ├── trips/
-│   │   ├── destinations/
-│   │   ├── activities/
-│   │   └── community/
-│   │
-│   ├── layout.tsx
-│   └── globals.css
-│
-├── components/
-│   ├── ui/
-│   ├── layout/
-│   ├── auth/
-│   ├── dashboard/
-│   ├── trips/
-│   ├── search/
-│   ├── profile/
-│   ├── community/
-│   └── admin/
-│
-├── actions/
-├── lib/
-│   ├── validations/
-│   ├── auth.ts
-│   ├── db.ts
-│   ├── permissions.ts
-│   └── utils.ts
-│
-├── prisma/
-│   ├── schema.prisma
-│   └── seed.ts
-│
-├── types/
-├── hooks/
-├── public/
-├── middleware.ts
-│
-├── .env
-├── .env.example
-├── package.json
-├── tsconfig.json
-├── next.config.ts
-├── eslint.config.mjs
-└── README.md
+Public            → /login · /register · /shared/[shareId]
+Authenticated     → /dashboard · /trips · /search · /profile · /community
+ADMIN role only   → /admin
 ```
 
-## Route Structure
+Route protection is enforced in **two layers**: edge middleware
+(`middleware.ts`, JWT check) *and* server-side guards
+(`lib/permissions.ts`) inside layouts.
 
-| Screen | Route | Purpose |
-|--------|-------|---------|
-| Login | `/login` | User authentication |
-| Registration | `/register` | Create account |
-| Dashboard | `/dashboard` | User home |
-| Create Trip | `/trips/new` | Create trip |
-| Itinerary Builder | `/trips/[tripId]/builder` | Build trip sections |
-| Trip Listing | `/trips` | View user's trips |
-| Profile | `/profile` | Manage profile |
-| Search | `/search` | Search destinations and activities |
-| Itinerary + Budget | `/trips/[tripId]/itinerary` | View complete itinerary and expenses |
-| Community | `/community` | Browse shared trips |
-| Calendar | `/trips/[tripId]/calendar` | Calendar/timeline view |
-| Admin Panel | `/admin` | Admin analytics |
-| Shared Trip | `/shared/[shareId]` | Public read-only itinerary view |
+## 🗄️ Database
 
-### Access Model
+The Prisma schema (`prisma/schema.prisma`) is **complete** — 26 models covering
+every screen of the product:
 
-```
-Public
- ├── /login
- ├── /register
- ├── /community
- └── /shared/[shareId]
+| Domain | Models |
+|--------|--------|
+| Identity & auth | `User`, `Account`, `Session`, `VerificationToken`, `PasswordResetToken` |
+| Trips | `Trip`, `TripSection`, `TripActivity`, `TripExpense`, `TripCollaborator` |
+| Discovery | `Destination`, `ActivityCatalog`, `DestinationActivity` |
+| Sharing & community | `TripShare`, `CommunityPost`, `CommunityComment`, `CommunityLike` |
+| Personalization | `UserPreference`, `UserSavedDestination`, `SavedSearch` |
+| Platform ops | `Notification`, `NotificationPreference`, `NotificationDeliveryLog`, `SearchQueryLog`, `SearchClickLog`, `AnalyticsEvent`, `DailyMetricSnapshot`, `AuditLog` |
 
-Authenticated User
- ├── /dashboard
- ├── /trips
- ├── /search
- ├── /profile
- └── /community
+Highlights:
 
-Admin
- └── /admin
-```
+- Enum-driven state machines (`TripStatus`, `ExpenseCategory`, …)
+- Composite unique keys (`@@unique([tripId, userId])`) and strategic indexes
+- Pooled + direct connection split for Neon (`DATABASE_URL` / `DIRECT_URL`)
+- One reproducible initial migration in `prisma/migrations/`
 
-## Getting Started
+## 🚀 Getting Started
 
 ```bash
-# Install dependencies
+# 1 · Install dependencies
 npm install
 
-# Set up environment variables
-cp .env.example .env
+# 2 · Configure environment
+cp .env.example .env        # then fill in the values (see below)
 
-# Generate Prisma client & run migrations
+# 3 · Generate Prisma client
 npx prisma generate
-npx prisma migrate dev
 
-# Run the development server
-npm run dev
+# 4 · Apply migrations to your database
+npx prisma migrate deploy
+
+# 5 · Seed an admin account + demo destinations/activities
+npm run prisma:seed
+
+# 6 · Start developing
+npm run dev                 # → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the app.
+### Seeded accounts
 
-## Environment Variables
+| Role  | Email                  | Password       |
+|-------|------------------------|----------------|
+| ADMIN | admin@globetrotter.app | `ChangeMe123!` |
 
-Create a `.env` file based on `.env.example` with the following:
+> ⚠️ Change this password before going to production.
 
-```env
-DATABASE_URL=
-NEXTAUTH_SECRET=
-NEXTAUTH_URL=
-GOOGLE_MAPS_API_KEY=
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
+## 🔐 Environment Variables
+
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | **Pooled** Postgres connection string used at runtime (Neon/Supabase pooler URL) |
+| `DIRECT_URL` | **Non-pooled** connection string used by Prisma migrations (same as above if no pooler) |
+| `NEXTAUTH_SECRET` | Secret that signs session JWTs — generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` |
+| `NEXTAUTH_URL` | Canonical app URL (`http://localhost:3000` locally, your domain in production) |
+
+> `.env` is gitignored on purpose — never commit real credentials.
+
+## ☁️ Deployment
+
+Ready for Vercel (or any Node.js host):
+
+1. **Database** — provision Neon/Supabase PostgreSQL.
+2. **Env vars** — set `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL` in your host's dashboard.
+3. **Migrate** — `npx prisma migrate deploy` against the production DB.
+4. **Build** — `npm run build` runs `prisma generate && next build`; serve with `npm start`.
+5. **Seed (optional)** — `npm run prisma:seed`, then rotate the admin password.
+
+## 🧰 Tech Stack
+
+| Layer | Tools |
+|-------|-------|
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS, shadcn-style UI primitives, lucide-react icons |
+| Forms & validation | React Hook Form + Zod |
+| Data layer | Prisma ORM 6 · PostgreSQL (Neon) |
+| Auth | Auth.js (NextAuth v4) credentials provider, bcrypt hashing |
+| Quality | ESLint, TypeScript strict mode |
+
+## 📁 Project Layout
+
+```
+app/
+ ├─ (auth)/          → login · register (+ shared top-bar layout)
+ ├─ (dashboard)/     → authenticated app shell (sidebar + sign-out)
+ ├─ admin/           → role-guarded analytics area
+ ├─ api/             → auth, register, trips, destinations, activities, community
+ └─ shared/[shareId] → public read-only trip view
+components/          → ui · layout · auth · dashboard · trips · search · profile · community · admin
+actions/             → server actions (auth, trips, itinerary, community, …)
+lib/                 → db client · auth config · permissions · constants · zod schemas
+prisma/              → schema.prisma · seed.ts · migrations/
+hooks/ · types/      → client hooks and shared types
+middleware.ts        → edge route protection
 ```
 
-## Implementation Roadmap
+## 🗺️ Roadmap
 
-1. **Phase 1** — Login → Registration → Dashboard
-2. **Phase 2** — Dashboard → Create Trip → Itinerary Builder
-3. **Phase 3** — My Trips → Itinerary View → Calendar
-4. **Phase 4** — City/Activity Search → Add to Trip → Itinerary Builder
-5. **Phase 5** — Profile → Community → Public Shared Trip
-6. **Phase 6** — Admin Dashboard (optional)
+1. ~~Phase 1 — Auth flow (register → login → dashboard → logout)~~ ✅
+2. Phase 2 — Live trip CRUD + itinerary builder on real data
+3. Phase 3 — Budget tracking, calendar & itinerary views
+4. Phase 4 — Destination/activity search wired to catalog tables
+5. Phase 5 — Community publishing + public share links
+6. Phase 6 — Admin analytics from `AnalyticsEvent` / `DailyMetricSnapshot`
 
-The Trip is the central domain object — once authentication and trip creation/builder flow are working, itinerary, budget, calendar, search, sharing, and community features all build on the same underlying data model.
+---
+
+<div align="center">
+Built with ❤️ by the GlobeTrotter team
+</div>

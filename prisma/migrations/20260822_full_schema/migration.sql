@@ -1,4 +1,4 @@
-﻿-- CreateEnum
+-- CreateEnum
 CREATE TYPE "UserRole" AS ENUM ('USER', 'ADMIN');
 
 -- CreateEnum
@@ -41,6 +41,9 @@ CREATE TABLE "User" (
     "name" TEXT,
     "image" TEXT,
     "bio" TEXT,
+    "phone" TEXT,
+    "city" TEXT,
+    "country" TEXT,
     "travelStyle" TEXT,
     "passwordHash" TEXT,
     "role" "UserRole" NOT NULL DEFAULT 'USER',

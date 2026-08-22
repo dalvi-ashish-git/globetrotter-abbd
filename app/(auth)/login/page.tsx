@@ -1,11 +1,17 @@
-import { LoginForm } from '../../../components/auth/login-form';
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import { LoginForm } from '@/components/auth/login-form';
+
+export const metadata: Metadata = {
+  title: 'Login',
+};
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.12),_transparent_32%),linear-gradient(180deg,_#f8fafc_0%,_#f1f5f9_100%)] px-6 py-12">
-      <div className="w-full max-w-[420px]">
+    <div className="w-full max-w-[420px]">
+      <Suspense>
         <LoginForm />
-      </div>
-    </main>
+      </Suspense>
+    </div>
   );
 }

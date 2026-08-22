@@ -96,6 +96,9 @@ model User {
   name                String?
   image               String?
   bio                 String?
+  phone               String?
+  city                String?
+  country             String?
   travelStyle         String?
   passwordHash        String?
   role                UserRole             @default(USER)
