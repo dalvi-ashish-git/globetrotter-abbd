@@ -1,40 +1,91 @@
-const results = [
-  { title: 'Paris, France', type: 'City', meta: '4 nights · Popular city break' },
-  { title: 'Montmartre Food Tour', type: 'Activity', meta: 'Local experience · €45' },
-  { title: 'Kyoto, Japan', type: 'City', meta: '3 nights · Seasonal cherry blossoms' },
+'use client';
+
+import { useState, useMemo } from 'react';
+import { SearchBar } from '@/components/search/search-bar';
+import { SearchResults } from '@/components/search/search-results';
+import { ActivityItem } from '@/components/search/activity-result';
+
+const mockActivities: ActivityItem[] = [
+  {
+    id: '1',
+    title: 'Tandem Paragliding Flight over Swiss Alps',
+    category: 'Paragliding',
+    city: 'Interlaken',
+    country: 'Switzerland',
+    cost: '$190',
+    duration: '1.5 hours',
+    description: 'Experience bird-eye views of Lake Thun and Jungfrau peak with an experienced certified pilot.',
+    rating: 4.9,
+  },
+  {
+    id: '2',
+    title: 'Coastal Cliff Paragliding & HD Footage',
+    category: 'Paragliding',
+    city: 'Lima',
+    country: 'Peru',
+    cost: '$85',
+    duration: '45 mins',
+    description: 'Soar above the Miraflores cliffs and Pacific shoreline with thermal soaring specialists.',
+    rating: 4.7,
+  },
+  {
+    id: '3',
+    title: 'Arashiyama Bamboo Grove & Tenryu-ji Tour',
+    category: 'Sightseeing',
+    city: 'Kyoto',
+    country: 'Japan',
+    cost: '$45',
+    duration: '3 hours',
+    description: 'Guided morning walk through iconic bamboo paths and historic Zen UNESCO temples.',
+    rating: 4.8,
+  },
+  {
+    id: '4',
+    title: 'Blue Lagoon Geothermal Spa & Retreat',
+    category: 'Wellness',
+    city: 'Reykjavík',
+    country: 'Iceland',
+    cost: '$110',
+    duration: '4 hours',
+    description: 'Relax in mineral-rich volcanic warm waters with silica mud mask and steam room access included.',
+    rating: 4.6,
+  },
+  {
+    id: '5',
+    title: 'Sunset Paragliding Adventure over Oludeniz Lagoon',
+    category: 'Paragliding',
+    city: 'Fethiye',
+    country: 'Turkey',
+    cost: '$140',
+    duration: '2 hours',
+    description: 'Launch from Babadag Mountain at 6,000 ft and touch down softly on the white sands of the Blue Lagoon.',
+    rating: 4.9,
+  },
 ];
 
 export default function SearchPage() {
+  const [query, setQuery] = useState('Paragliding');
+  const [selectedGroup, setSelectedGroup] = useState('all');
+
+  const filteredResults = useMemo(() => {
+    return mockActivities.filter((item) => {
+      const matchesText =
+        item.title.toLowerCase().includes(query.toLowerCase()) ||
+        item.category.toLowerCase().includes(query.toLowerCase()) ||
+        item.city.toLowerCase().includes(query.toLowerCase());
+      return matchesText;
+    });
+  }, [query]);
+
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand-600">Discover</p>
-        <h1 className="mt-2 text-4xl font-black text-slate-900">Search</h1>
-      </header>
-
-      <div className="glass-panel p-5">
-        <div className="flex flex-col gap-3 md:flex-row">
-          <input
-            placeholder="Search cities, activities, experiences..."
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500"
-          />
-          <button className="btn-primary md:w-auto">Search</button>
-        </div>
-      </div>
-
-      <div className="grid gap-4">
-        {results.map((result) => (
-          <div key={result.title} className="glass-panel flex items-center justify-between gap-4 p-5">
-            <div>
-              <div className="text-lg font-bold text-slate-900">{result.title}</div>
-              <div className="mt-1 text-sm text-slate-500">{result.meta}</div>
-            </div>
-            <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700">
-              {result.type}
-            </span>
-          </div>
-        ))}
-      </div>
+    <div className="space-y-6 pb-10">
+      <SearchBar
+        query={query}
+        onQueryChange={setQuery}
+        selectedGroup={selectedGroup}
+        onGroupChange={setSelectedGroup}
+      />
+      <SearchResults results={filteredResults} />
     </div>
   );
 }

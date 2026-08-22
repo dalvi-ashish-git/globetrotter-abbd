@@ -1,0 +1,30 @@
+import { ActivityItem, ActivityResultCard } from './activity-result';
+
+interface SearchResultsProps {
+  results: ActivityItem[];
+}
+
+export function SearchResults({ results }: SearchResultsProps) {
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold tracking-tight text-slate-900">Results</h2>
+        <span className="text-xs font-medium text-slate-500">
+          Showing {results.length} options
+        </span>
+      </div>
+
+      <div className="space-y-3">
+        {results.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-200 p-12 text-center text-slate-500">
+            No matching options found. Try searching for &quot;Paragliding&quot; or &quot;Kyoto&quot;.
+          </div>
+        ) : (
+          results.map((item) => (
+            <ActivityResultCard key={item.id} item={item} />
+          ))
+        )}
+      </div>
+    </section>
+  );
+}
