@@ -20,8 +20,10 @@
     "@dnd-kit/utilities": "^3.0.0",
     "@hookform/resolvers": "^3.0.0",
     "@prisma/client": "6.7.0",
+    "@radix-ui/react-slot": "^1.3.3",
     "@tanstack/react-query": "^5.0.0",
     "bcryptjs": "^2.4.3",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.33.0",
     "next": "^15.5.21",
@@ -30,7 +32,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.15.0",
-    "tailwind-merge": "^2.5.0",
+    "tailwind-merge": "^2.6.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
